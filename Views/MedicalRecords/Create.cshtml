@@ -1,0 +1,150 @@
+@model Hospital_Management_System.Models.MedicalRecord
+@{
+    ViewData["Title"] = "Add Medical Record";
+}
+
+<!-- Page Header -->
+<div class="page-header" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                <li class="breadcrumb-item"><a asp-controller="MedicalRecords" asp-action="Index">Medical Records</a></li>
+                <li class="breadcrumb-item active">Add New</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-file-earmark-medical-fill me-2"></i>Add Medical Record</h1>
+        <p>Create a new medical record for a patient</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="form-card">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    
+                    <!-- Patient & Doctor -->
+                    <h5 class="mb-4 pb-2 border-bottom">
+                        <i class="bi bi-people me-2 text-primary"></i>Patient & Doctor
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="PatientId" class="form-label"></label>
+                                <select asp-for="PatientId" class="form-select" asp-items="ViewBag.Patients">
+                                    <option value="">-- Select Patient --</option>
+                                </select>
+                                <span asp-validation-for="PatientId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="DoctorId" class="form-label"></label>
+                                <select asp-for="DoctorId" class="form-select" asp-items="ViewBag.Doctors">
+                                    <option value="">-- Select Doctor --</option>
+                                </select>
+                                <span asp-validation-for="DoctorId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="RecordDate" class="form-label"></label>
+                                <input asp-for="RecordDate" type="date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vitals -->
+                    <h5 class="mb-4 mt-4 pb-2 border-bottom">
+                        <i class="bi bi-heart-pulse me-2 text-danger"></i>Vital Signs
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="BloodPressure" class="form-label"></label>
+                                <input asp-for="BloodPressure" class="form-control" placeholder="e.g., 120/80 mmHg" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="Temperature" class="form-label"></label>
+                                <input asp-for="Temperature" class="form-control" placeholder="e.g., 98.6°F" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="PulseRate" class="form-label"></label>
+                                <input asp-for="PulseRate" class="form-control" placeholder="e.g., 72 bpm" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="Weight" class="form-label"></label>
+                                <input asp-for="Weight" class="form-control" placeholder="e.g., 70 kg" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="Height" class="form-label"></label>
+                                <input asp-for="Height" class="form-control" placeholder="e.g., 175 cm" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medical Details -->
+                    <h5 class="mb-4 mt-4 pb-2 border-bottom">
+                        <i class="bi bi-clipboard2-pulse me-2 text-primary"></i>Medical Details
+                    </h5>
+                    <div class="form-group">
+                        <label asp-for="Symptoms" class="form-label"></label>
+                        <textarea asp-for="Symptoms" class="form-control" rows="2" placeholder="Describe symptoms"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Diagnosis" class="form-label"></label>
+                        <textarea asp-for="Diagnosis" class="form-control" rows="2" placeholder="Enter diagnosis"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Treatment" class="form-label"></label>
+                        <textarea asp-for="Treatment" class="form-control" rows="2" placeholder="Describe treatment plan"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Prescription" class="form-label"></label>
+                        <textarea asp-for="Prescription" class="form-control" rows="3" placeholder="Enter medications and dosage"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="LabResults" class="form-label"></label>
+                        <textarea asp-for="LabResults" class="form-control" rows="2" placeholder="Lab test results"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="FollowUpDate" class="form-label"></label>
+                                <input asp-for="FollowUpDate" type="date" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Notes" class="form-label"></label>
+                        <textarea asp-for="Notes" class="form-control" rows="2" placeholder="Additional notes"></textarea>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-4 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Back to List
+                        </a>
+                        <button type="submit" class="btn btn-warning btn-lg">
+                            <i class="bi bi-check-lg me-2"></i>Save Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

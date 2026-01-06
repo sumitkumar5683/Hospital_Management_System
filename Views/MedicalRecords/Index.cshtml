@@ -1,0 +1,160 @@
+@model Hospital_Management_System.Controllers.PaginatedList<Hospital_Management_System.Models.MedicalRecord>
+@{
+    ViewData["Title"] = "Medical Records";
+}
+
+<!-- Page Header -->
+<div class="page-header" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Medical Records</li>
+                    </ol>
+                </nav>
+                <h1><i class="bi bi-file-medical-fill me-2"></i>Medical Records</h1>
+                <p>Manage patient medical histories</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a asp-action="Create" class="btn btn-light">
+                    <i class="bi bi-plus-lg me-2"></i>Add Record
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Search & Filter -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form asp-action="Index" method="get" class="row g-3">
+                <div class="col-md-5">
+                    <select class="form-select" name="patientId">
+                        <option value="">All Patients</option>
+                        @foreach (var patient in (SelectList)ViewBag.Patients)
+                        {
+                            <option value="@patient.Value" @(patient.Selected ? "selected" : "")>@patient.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <select class="form-select" name="doctorId">
+                        <option value="">All Doctors</option>
+                        @foreach (var doctor in (SelectList)ViewBag.Doctors)
+                        {
+                            <option value="@doctor.Value" @(doctor.Selected ? "selected" : "")>@doctor.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="bi bi-funnel me-1"></i>Filter
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Records Table -->
+    <div class="table-container">
+        @if (Model.Any())
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Record #</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Diagnosis</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model)
+                    {
+                        <tr>
+                            <td><span class="badge badge-warning">@record.RecordNumber</span></td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="recent-item-avatar me-2" style="width: 36px; height: 36px; font-size: 0.75rem;">
+                                        @record.Patient?.FirstName?.FirstOrDefault()
+                                    </div>
+                                    <span>@record.Patient?.FullName</span>
+                                </div>
+                            </td>
+                            <td>@record.Doctor?.FullName</td>
+                            <td>@record.RecordDate.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                <span class="text-truncate d-inline-block" style="max-width: 200px;">
+                                    @(record.Diagnosis ?? "N/A")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="table-actions">
+                                    <a asp-action="Details" asp-route-id="@record.Id" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@record.Id" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@record.Id" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (Model.TotalPages > 1)
+            {
+                <div class="card-footer d-flex justify-content-center">
+                    <nav>
+                        <ul class="pagination mb-0">
+                            @if (Model.HasPreviousPage)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)">
+                                        <i class="bi bi-chevron-left"></i>
+                                    </a>
+                                </li>
+                            }
+                            @for (int i = 1; i <= Model.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@i">@i</a>
+                                </li>
+                            }
+                            @if (Model.HasNextPage)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)">
+                                        <i class="bi bi-chevron-right"></i>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="bi bi-file-medical"></i>
+                </div>
+                <div class="empty-state-title">No Medical Records Found</div>
+                <div class="empty-state-text">Start by creating your first medical record.</div>
+                <a asp-action="Create" class="btn btn-warning">
+                    <i class="bi bi-plus-lg me-2"></i>Add Record
+                </a>
+            </div>
+        }
+    </div>
+</div>
