@@ -1,0 +1,10 @@
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\Hospital Management System.csproj.AssemblyReference.cache
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\rpswa.dswa.cache.json
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\Hospital Management System.GeneratedMSBuildEditorConfig.editorconfig
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\Hospital Management System.AssemblyInfoInputs.cache
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\Hospital Management System.AssemblyInfo.cs
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\Hospital Management System.csproj.CoreCompileInputs.cache
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\Hospital Management System.MvcApplicationPartsAssemblyInfo.cache
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\Hospital Management System.RazorAssemblyInfo.cache
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\Hospital Management System.RazorAssemblyInfo.cs
+D:\Udemy\Hospital Management System\Hospital Management System\obj\Debug\net8.0\Hospital Management System.sourcelink.json
