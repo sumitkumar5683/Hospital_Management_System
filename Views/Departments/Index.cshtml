@@ -1,0 +1,110 @@
+@model List<Hospital_Management_System.Models.Department>
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<!-- Page Header -->
+<div class="page-header" style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Departments</li>
+                    </ol>
+                </nav>
+                <h1><i class="bi bi-building-fill me-2"></i>Departments</h1>
+                <p>Manage hospital departments and specialties</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a asp-action="Create" class="btn btn-light">
+                    <i class="bi bi-plus-lg me-2"></i>Add Department
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var department in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="stat-icon success me-3">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h5 class="mb-1">@department.Name</h5>
+                                    @if (department.IsActive)
+                                    {
+                                        <span class="status-badge completed">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge cancelled">Inactive</span>
+                                    }
+                                </div>
+                            </div>
+                            
+                            <p class="text-muted small mb-3">@(department.Description ?? "No description available")</p>
+                            
+                            @if (!string.IsNullOrEmpty(department.HeadOfDepartment))
+                            {
+                                <div class="small mb-2">
+                                    <i class="bi bi-person-fill text-primary me-2"></i>
+                                    <span class="fw-semibold">Head:</span> @department.HeadOfDepartment
+                                </div>
+                            }
+                            
+                            @if (!string.IsNullOrEmpty(department.ContactNumber))
+                            {
+                                <div class="small mb-2">
+                                    <i class="bi bi-telephone text-primary me-2"></i>
+                                    @department.ContactNumber
+                                </div>
+                            }
+                            
+                            <div class="d-flex justify-content-between align-items-center pt-3 mt-3 border-top">
+                                <span class="badge badge-primary">
+                                    <i class="bi bi-people me-1"></i>@(department.Doctors?.Count ?? 0) Doctors
+                                </span>
+                                <div class="table-actions">
+                                    <a asp-action="Details" asp-route-id="@department.Id" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@department.Id" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@department.Id" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div class="empty-state-title">No Departments Found</div>
+                <div class="empty-state-text">Get started by creating your first department.</div>
+                <a asp-action="Create" class="btn btn-success">
+                    <i class="bi bi-plus-lg me-2"></i>Add Department
+                </a>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,320 @@
+﻿@model Hospital_Management_System.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1><i class="bi bi-speedometer2 me-2"></i>Dashboard</h1>
+                <p>Welcome back! Here's an overview of your hospital management system.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <span class="badge badge-primary px-3 py-2">
+                    <i class="bi bi-calendar3 me-1"></i>@DateTime.Now.ToString("dddd, MMMM dd, yyyy")
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Stats Cards -->
+    <div class="dashboard-grid">
+        <div class="stat-card primary fade-in">
+            <div class="stat-icon primary">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="stat-value">@Model.TotalPatients</div>
+            <div class="stat-label">Total Patients</div>
+            <div class="stat-change positive">
+                <i class="bi bi-graph-up-arrow"></i> Active
+            </div>
+        </div>
+        
+        <div class="stat-card secondary fade-in" style="animation-delay: 0.1s">
+            <div class="stat-icon secondary">
+                <i class="bi bi-person-badge-fill"></i>
+            </div>
+            <div class="stat-value">@Model.TotalDoctors</div>
+            <div class="stat-label">Total Doctors</div>
+            <div class="stat-change positive">
+                <i class="bi bi-check-circle"></i> Available
+            </div>
+        </div>
+        
+        <div class="stat-card accent fade-in" style="animation-delay: 0.2s">
+            <div class="stat-icon accent">
+                <i class="bi bi-calendar-check-fill"></i>
+            </div>
+            <div class="stat-value">@Model.TodayAppointments</div>
+            <div class="stat-label">Today's Appointments</div>
+            <div class="stat-change positive">
+                <i class="bi bi-clock"></i> Scheduled
+            </div>
+        </div>
+        
+        <div class="stat-card success fade-in" style="animation-delay: 0.3s">
+            <div class="stat-icon success">
+                <i class="bi bi-building-fill"></i>
+            </div>
+            <div class="stat-value">@Model.TotalDepartments</div>
+            <div class="stat-label">Departments</div>
+            <div class="stat-change positive">
+                <i class="bi bi-activity"></i> Active
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Stats -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon info me-3">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <div>
+                        <div class="stat-value" style="font-size: 1.5rem;">@Model.PendingAppointments</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon success me-3">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <div>
+                        <div class="stat-value" style="font-size: 1.5rem;">@Model.CompletedAppointments</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon danger me-3">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </div>
+                    <div>
+                        <div class="stat-value" style="font-size: 1.5rem;">@Model.CancelledAppointments</div>
+                        <div class="stat-label">Cancelled</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon warning me-3">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <div>
+                        <div class="stat-value" style="font-size: 1.5rem;">$@Model.TotalRevenue.ToString("N0")</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <h5 class="mb-3"><i class="bi bi-lightning-fill text-warning me-2"></i>Quick Actions</h5>
+    <div class="quick-actions">
+        <a asp-controller="Patients" asp-action="Create" class="quick-action-card">
+            <div class="quick-action-icon bg-primary-50" style="background: var(--primary-50); color: var(--primary-600);">
+                <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <div class="quick-action-text">
+                <div class="quick-action-title">New Patient</div>
+                <div class="quick-action-subtitle">Register a patient</div>
+            </div>
+        </a>
+        
+        <a asp-controller="Doctors" asp-action="Create" class="quick-action-card">
+            <div class="quick-action-icon" style="background: var(--secondary-50); color: var(--secondary-600);">
+                <i class="bi bi-person-badge-fill"></i>
+            </div>
+            <div class="quick-action-text">
+                <div class="quick-action-title">Add Doctor</div>
+                <div class="quick-action-subtitle">Add new doctor</div>
+            </div>
+        </a>
+        
+        <a asp-controller="Appointments" asp-action="Create" class="quick-action-card">
+            <div class="quick-action-icon" style="background: var(--accent-50); color: var(--accent-600);">
+                <i class="bi bi-calendar-plus-fill"></i>
+            </div>
+            <div class="quick-action-text">
+                <div class="quick-action-title">Book Appointment</div>
+                <div class="quick-action-subtitle">Schedule new</div>
+            </div>
+        </a>
+        
+        <a asp-controller="MedicalRecords" asp-action="Create" class="quick-action-card">
+            <div class="quick-action-icon" style="background: var(--success-50); color: var(--success-600);">
+                <i class="bi bi-file-earmark-medical-fill"></i>
+            </div>
+            <div class="quick-action-text">
+                <div class="quick-action-title">Medical Record</div>
+                <div class="quick-action-subtitle">Create new record</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Recent Data -->
+    <div class="row mt-4">
+        <!-- Recent Appointments -->
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-calendar-week me-2"></i>Recent Appointments</span>
+                    <a asp-controller="Appointments" asp-action="Index" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.RecentAppointments?.Any() == true)
+                    {
+                        <ul class="recent-list px-3">
+                            @foreach (var appointment in Model.RecentAppointments)
+                            {
+                                <li class="recent-item">
+                                    <div class="recent-item-avatar">
+                                        @appointment.Patient?.FirstName?.FirstOrDefault()
+                                    </div>
+                                    <div class="recent-item-info">
+                                        <div class="recent-item-name">@appointment.Patient?.FullName</div>
+                                        <div class="recent-item-detail">
+                                            <i class="bi bi-person-badge me-1"></i>@appointment.Doctor?.FullName
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="recent-item-time">
+                                            @appointment.AppointmentDate.ToString("MMM dd")
+                                        </div>
+                                        @{
+                                            var statusClass = appointment.Status switch
+                                            {
+                                                Hospital_Management_System.Models.AppointmentStatus.Scheduled => "scheduled",
+                                                Hospital_Management_System.Models.AppointmentStatus.Confirmed => "confirmed",
+                                                Hospital_Management_System.Models.AppointmentStatus.InProgress => "inprogress",
+                                                Hospital_Management_System.Models.AppointmentStatus.Completed => "completed",
+                                                Hospital_Management_System.Models.AppointmentStatus.Cancelled => "cancelled",
+                                                _ => "scheduled"
+                                            };
+                                        }
+                                        <span class="status-badge @statusClass">@appointment.Status</span>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <div class="empty-state py-4">
+                            <div class="empty-state-icon">
+                                <i class="bi bi-calendar-x"></i>
+                            </div>
+                            <div class="empty-state-title">No Appointments</div>
+                            <div class="empty-state-text">No recent appointments found.</div>
+                            <a asp-controller="Appointments" asp-action="Create" class="btn btn-primary btn-sm">
+                                <i class="bi bi-plus-lg me-1"></i>Book Now
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Patients -->
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-people me-2"></i>Recent Patients</span>
+                    <a asp-controller="Patients" asp-action="Index" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.RecentPatients?.Any() == true)
+                    {
+                        <ul class="recent-list px-3">
+                            @foreach (var patient in Model.RecentPatients)
+                            {
+                                <li class="recent-item">
+                                    <div class="recent-item-avatar" style="background: var(--gradient-secondary);">
+                                        @patient.FirstName?.FirstOrDefault()
+                                    </div>
+                                    <div class="recent-item-info">
+                                        <div class="recent-item-name">@patient.FullName</div>
+                                        <div class="recent-item-detail">
+                                            <i class="bi bi-telephone me-1"></i>@patient.PhoneNumber
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="recent-item-time">@patient.RegistrationDate.ToString("MMM dd")</div>
+                                        <span class="badge badge-primary">@patient.PatientId</span>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <div class="empty-state py-4">
+                            <div class="empty-state-icon">
+                                <i class="bi bi-person-x"></i>
+                            </div>
+                            <div class="empty-state-title">No Patients</div>
+                            <div class="empty-state-text">No patients registered yet.</div>
+                            <a asp-controller="Patients" asp-action="Create" class="btn btn-primary btn-sm">
+                                <i class="bi bi-plus-lg me-1"></i>Add Patient
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Doctors -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-person-badge me-2"></i>Available Doctors</span>
+            <a asp-controller="Doctors" asp-action="Index" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+        <div class="card-body">
+            @if (Model.AvailableDoctors?.Any() == true)
+            {
+                <div class="row">
+                    @foreach (var doctor in Model.AvailableDoctors)
+                    {
+                        <div class="col-md-4 col-lg-3 mb-3">
+                            <div class="card h-100 text-center p-3" style="transition: all 0.3s;">
+                                <div class="profile-avatar mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                    @doctor.FirstName?.FirstOrDefault()
+                                </div>
+                                <h6 class="mb-1">@doctor.FullName</h6>
+                                <p class="text-muted small mb-2">@doctor.Specialization</p>
+                                <span class="badge badge-secondary">@doctor.Department?.Name</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <i class="bi bi-person-dash"></i>
+                    </div>
+                    <div class="empty-state-title">No Doctors Available</div>
+                    <div class="empty-state-text">Add doctors to get started.</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
