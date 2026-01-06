@@ -1,0 +1,83 @@
+@model Hospital_Management_System.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hospital Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="auth-page">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <div class="mb-3">
+                <span style="font-size: 3rem;">🏥</span>
+            </div>
+            <h2>Hospital Management</h2>
+            <p class="text-muted">Sign in to your account</p>
+        </div>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+            
+            <div class="form-group">
+                <label asp-for="Email" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="bi bi-envelope"></i></span>
+                    <input asp-for="Email" class="form-control" placeholder="Enter your email" style="padding-left: 2.75rem;" />
+                </div>
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Password" class="form-control" placeholder="Enter your password" style="padding-left: 2.75rem;" />
+                </div>
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    <input asp-for="RememberMe" class="form-check-input" type="checkbox">
+                    <label asp-for="RememberMe" class="form-check-label small">Remember me</label>
+                </div>
+                <a href="#" class="small text-primary">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg mb-3">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </button>
+
+            <div class="text-center">
+                <span class="text-muted">Don't have an account?</span>
+                <a asp-action="Register" class="text-primary fw-semibold ms-1">Sign Up</a>
+            </div>
+        </form>
+
+        <div class="mt-4 pt-4 border-top text-center">
+            <small class="text-muted">
+                <strong>Demo Credentials:</strong><br>
+                Email: admin@hospital.com<br>
+                Password: Admin@123
+            </small>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

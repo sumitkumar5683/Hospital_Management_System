@@ -1,0 +1,201 @@
+@model Hospital_Management_System.Controllers.PaginatedList<Hospital_Management_System.Models.Appointment>
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<!-- Page Header -->
+<div class="page-header" style="background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Appointments</li>
+                    </ol>
+                </nav>
+                <h1><i class="bi bi-calendar-check-fill me-2"></i>Appointments</h1>
+                <p>Manage patient appointments and schedules</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a asp-action="Create" class="btn btn-light">
+                    <i class="bi bi-plus-lg me-2"></i>Book Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Search & Filter -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form asp-action="Index" method="get" class="row g-3">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-icon"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" name="searchString" value="@ViewData["CurrentFilter"]" 
+                               placeholder="Search appointments..." style="padding-left: 2.75rem;">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" name="status">
+                        <option value="">All Status</option>
+                        @foreach (var status in (SelectList)ViewBag.Statuses)
+                        {
+                            <option value="@status.Value" @(status.Selected ? "selected" : "")>@status.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input type="date" class="form-control" name="date" value="@ViewData["DateFilter"]" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-funnel me-1"></i>Filter
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Appointments Table -->
+    <div class="table-container">
+        @if (Model.Any())
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Appointment #</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Fee</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appointment in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge badge-primary">@appointment.AppointmentNumber</span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="recent-item-avatar me-2" style="width: 36px; height: 36px; font-size: 0.75rem;">
+                                        @appointment.Patient?.FirstName?.FirstOrDefault()@appointment.Patient?.LastName?.FirstOrDefault()
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">@appointment.Patient?.FullName</div>
+                                        <small class="text-muted">@appointment.Patient?.PatientId</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@appointment.Doctor?.FullName</div>
+                                <small class="text-muted">@appointment.Doctor?.Department?.Name</small>
+                            </td>
+                            <td>
+                                <div>@appointment.AppointmentDate.ToString("MMM dd, yyyy")</div>
+                                <small class="text-muted">@appointment.AppointmentTime.ToString(@"hh\:mm") hrs</small>
+                            </td>
+                            <td>
+                                @{
+                                    var statusClass = appointment.Status switch
+                                    {
+                                        Hospital_Management_System.Models.AppointmentStatus.Scheduled => "scheduled",
+                                        Hospital_Management_System.Models.AppointmentStatus.Confirmed => "confirmed",
+                                        Hospital_Management_System.Models.AppointmentStatus.InProgress => "inprogress",
+                                        Hospital_Management_System.Models.AppointmentStatus.Completed => "completed",
+                                        Hospital_Management_System.Models.AppointmentStatus.Cancelled => "cancelled",
+                                        Hospital_Management_System.Models.AppointmentStatus.NoShow => "cancelled",
+                                        _ => "scheduled"
+                                    };
+                                }
+                                <span class="status-badge @statusClass">@appointment.Status</span>
+                            </td>
+                            <td>
+                                @if (appointment.ConsultationFee.HasValue)
+                                {
+                                    <span class="@(appointment.IsPaid ? "text-success" : "text-warning")">
+                                        $@appointment.ConsultationFee.Value.ToString("N0")
+                                        @if (appointment.IsPaid)
+                                        {
+                                            <i class="bi bi-check-circle-fill ms-1"></i>
+                                        }
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="table-actions">
+                                    <a asp-action="Details" asp-route-id="@appointment.Id" class="btn btn-sm btn-outline-primary" title="View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@appointment.Id" class="btn btn-sm btn-outline-secondary" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@appointment.Id" class="btn btn-sm btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            @if (Model.TotalPages > 1)
+            {
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                    <span class="text-muted">Page @Model.PageIndex of @Model.TotalPages</span>
+                    <nav>
+                        <ul class="pagination mb-0">
+                            @if (Model.HasPreviousPage)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)">
+                                        <i class="bi bi-chevron-left"></i>
+                                    </a>
+                                </li>
+                            }
+                            @for (int i = 1; i <= Model.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@i">@i</a>
+                                </li>
+                            }
+                            @if (Model.HasNextPage)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)">
+                                        <i class="bi bi-chevron-right"></i>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="bi bi-calendar-x"></i>
+                </div>
+                <div class="empty-state-title">No Appointments Found</div>
+                <div class="empty-state-text">Get started by booking your first appointment.</div>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-2"></i>Book Appointment
+                </a>
+            </div>
+        }
+    </div>
+</div>

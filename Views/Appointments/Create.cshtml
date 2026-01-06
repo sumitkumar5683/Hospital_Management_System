@@ -1,0 +1,108 @@
+@model Hospital_Management_System.Models.Appointment
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<!-- Page Header -->
+<div class="page-header" style="background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Appointments" asp-action="Index">Appointments</a></li>
+                <li class="breadcrumb-item active">Book Now</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-calendar-plus-fill me-2"></i>Book Appointment</h1>
+        <p>Schedule a new appointment</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="form-card">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    
+                    <!-- Patient Selection -->
+                    <h5 class="mb-4 pb-2 border-bottom">
+                        <i class="bi bi-person me-2 text-primary"></i>Select Patient
+                    </h5>
+                    <div class="form-group">
+                        <label asp-for="PatientId" class="form-label"></label>
+                        <select asp-for="PatientId" class="form-select" asp-items="ViewBag.Patients">
+                            <option value="">-- Select Patient --</option>
+                        </select>
+                        <span asp-validation-for="PatientId" class="text-danger"></span>
+                    </div>
+
+                    <!-- Doctor Selection -->
+                    <h5 class="mb-4 mt-4 pb-2 border-bottom">
+                        <i class="bi bi-person-badge me-2 text-primary"></i>Select Doctor
+                    </h5>
+                    <div class="form-group">
+                        <label asp-for="DoctorId" class="form-label"></label>
+                        <select asp-for="DoctorId" class="form-select" asp-items="ViewBag.Doctors">
+                            <option value="">-- Select Doctor --</option>
+                        </select>
+                        <span asp-validation-for="DoctorId" class="text-danger"></span>
+                    </div>
+
+                    <!-- Appointment Schedule -->
+                    <h5 class="mb-4 mt-4 pb-2 border-bottom">
+                        <i class="bi bi-clock me-2 text-primary"></i>Schedule
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="AppointmentDate" class="form-label"></label>
+                                <input asp-for="AppointmentDate" type="date" class="form-control" 
+                                       min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="AppointmentTime" class="form-label"></label>
+                                <input asp-for="AppointmentTime" type="time" class="form-control" />
+                                <span asp-validation-for="AppointmentTime" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appointment Details -->
+                    <h5 class="mb-4 mt-4 pb-2 border-bottom">
+                        <i class="bi bi-card-text me-2 text-primary"></i>Appointment Details
+                    </h5>
+                    <div class="form-group">
+                        <label asp-for="ReasonForVisit" class="form-label"></label>
+                        <input asp-for="ReasonForVisit" class="form-control" placeholder="e.g., Regular checkup, Follow-up visit" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Symptoms" class="form-label"></label>
+                        <textarea asp-for="Symptoms" class="form-control" rows="2" placeholder="Describe any symptoms"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Notes" class="form-label"></label>
+                        <textarea asp-for="Notes" class="form-control" rows="2" placeholder="Additional notes"></textarea>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-4 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Back to List
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-calendar-check me-2"></i>Book Appointment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
