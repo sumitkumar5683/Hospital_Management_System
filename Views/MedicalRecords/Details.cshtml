@@ -1,0 +1,193 @@
+@model Hospital_Management_System.Models.MedicalRecord
+@{
+    ViewData["Title"] = "Medical Record Details";
+}
+
+<!-- Page Header -->
+<div class="page-header" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                <li class="breadcrumb-item"><a asp-controller="MedicalRecords" asp-action="Index">Medical Records</a></li>
+                <li class="breadcrumb-item active">Details</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-file-medical me-2"></i>Medical Record</h1>
+        <p>@Model.RecordNumber</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Record Info -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="bi bi-info-circle me-2"></i>Record Information
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Record Number</label>
+                            <p class="mb-0 fw-semibold">@Model.RecordNumber</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Record Date</label>
+                            <p class="mb-0 fw-semibold">@Model.RecordDate.ToString("MMMM dd, yyyy")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient & Doctor -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-person me-2"></i>Patient
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="profile-avatar me-3" style="width: 50px; height: 50px; font-size: 1.25rem;">
+                                    @Model.Patient?.FirstName?.FirstOrDefault()
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">@Model.Patient?.FullName</h6>
+                                    <small class="text-muted">@Model.Patient?.PatientId</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-person-badge me-2"></i>Doctor
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="profile-avatar me-3" style="width: 50px; height: 50px; font-size: 1.25rem; background: var(--gradient-secondary);">
+                                    @Model.Doctor?.FirstName?.FirstOrDefault()
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">@Model.Doctor?.FullName</h6>
+                                    <small class="text-muted">@Model.Doctor?.Department?.Name</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vitals -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="bi bi-heart-pulse me-2 text-danger"></i>Vital Signs
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 col-6 mb-3">
+                            <label class="text-muted small">Blood Pressure</label>
+                            <p class="mb-0 fw-semibold">@(Model.BloodPressure ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-4 col-6 mb-3">
+                            <label class="text-muted small">Temperature</label>
+                            <p class="mb-0 fw-semibold">@(Model.Temperature ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-4 col-6 mb-3">
+                            <label class="text-muted small">Pulse Rate</label>
+                            <p class="mb-0 fw-semibold">@(Model.PulseRate ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-4 col-6 mb-3">
+                            <label class="text-muted small">Weight</label>
+                            <p class="mb-0 fw-semibold">@(Model.Weight ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-4 col-6">
+                            <label class="text-muted small">Height</label>
+                            <p class="mb-0 fw-semibold">@(Model.Height ?? "N/A")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Details -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="bi bi-clipboard2-pulse me-2"></i>Medical Details
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <label class="text-muted small">Symptoms</label>
+                        <p class="mb-0">@(Model.Symptoms ?? "Not recorded")</p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="text-muted small">Diagnosis</label>
+                        <p class="mb-0 fw-semibold">@(Model.Diagnosis ?? "Not recorded")</p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="text-muted small">Treatment</label>
+                        <p class="mb-0">@(Model.Treatment ?? "Not recorded")</p>
+                    </div>
+                    <div class="mb-4 p-3 bg-light rounded">
+                        <label class="text-muted small">Prescription</label>
+                        <p class="mb-0" style="white-space: pre-line;">@(Model.Prescription ?? "No prescription")</p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="text-muted small">Lab Results</label>
+                        <p class="mb-0">@(Model.LabResults ?? "No lab results")</p>
+                    </div>
+                    <div>
+                        <label class="text-muted small">Notes</label>
+                        <p class="mb-0">@(Model.Notes ?? "No additional notes")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="bi bi-calendar-check me-2"></i>Follow-up
+                </div>
+                <div class="card-body text-center">
+                    @if (Model.FollowUpDate.HasValue)
+                    {
+                        <h4 class="mb-2">@Model.FollowUpDate.Value.ToString("MMM dd, yyyy")</h4>
+                        <span class="badge badge-warning">Scheduled</span>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No follow-up scheduled</p>
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-lightning me-2"></i>Actions
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning">
+                            <i class="bi bi-pencil me-2"></i>Edit Record
+                        </a>
+                        <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" 
+                           class="btn btn-outline-primary">
+                            <i class="bi bi-person me-2"></i>View Patient
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                            <i class="bi bi-trash me-2"></i>Delete Record
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Back to List
+        </a>
+    </div>
+</div>
